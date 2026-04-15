@@ -7,9 +7,11 @@ void main(List<String> args) {
     MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        body: GradientContainer(),
+        body: GradientContainer([
+          Colors.deepOrange,
+          Colors.redAccent,
+        ]),
       ),
     ),
   );
 }
-

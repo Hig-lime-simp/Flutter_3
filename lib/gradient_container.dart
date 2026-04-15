@@ -7,16 +7,14 @@ const endAlignment = Alignment.bottomCenter;
 
 class GradientContainer
     extends StatelessWidget {
-      const GradientContainer({super.key});
+      const GradientContainer(this.list, {super.key});
+    final List<Color> list;
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Colors.deepOrange,
-            Colors.redAccent,
-          ],
+          colors: list,
           begin: startAlignment,
           end: endAlignment,
         ),
