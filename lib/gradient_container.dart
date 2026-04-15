@@ -9,13 +9,18 @@ const endAlignment =
 
 class GradientContainer
     extends StatelessWidget {
-  const GradientContainer(
+  GradientContainer(
     this.list, {
     super.key,
   });
   final List<Color> list;
-
-  void rollDice() {}
+  var activeDiceImage =
+      'assets/images/dice-1.png';
+  void rollDice() {
+    activeDiceImage =
+        'assets/images/dice-4.png';
+    print('Изменили картинку');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +40,19 @@ class GradientContainer
         mainAxisSize: MainAxisSize.min,
         children: [
           Image.asset(
-            "assets/images/dice-1.png",
+            activeDiceImage,
             width: 300,
           ),
           TextButton(
             onPressed: rollDice,
             style: TextButton.styleFrom(
               foregroundColor:
-                  const Color.fromARGB(255, 106, 57, 220),
+                  const Color.fromARGB(
+                    255,
+                    106,
+                    57,
+                    220,
+                  ),
               padding:
                   const EdgeInsets.only(
                     top: 20,
