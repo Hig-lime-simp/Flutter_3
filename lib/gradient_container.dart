@@ -2,16 +2,26 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_lab3_app/styled_text.dart';
 
-const startAlignment = Alignment.topCenter;
-const endAlignment = Alignment.bottomCenter;
+const startAlignment =
+    Alignment.topCenter;
+const endAlignment =
+    Alignment.bottomCenter;
 
 class GradientContainer
     extends StatelessWidget {
-      const GradientContainer(this.list, {super.key});
-    final List<Color> list;
+  const GradientContainer(
+    this.list, {
+    super.key,
+  });
+  final List<Color> list;
+
+  void rollDice() {}
+
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,// <- Добавил это 
+      height: double.infinity, // И это добавить
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: list,
@@ -19,7 +29,19 @@ class GradientContainer
           end: endAlignment,
         ),
       ),
-      child: StyledText("Hello world")
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Image.asset(
+            "assets/images/dice-1.png",
+            width: 300,
+          ),
+          TextButton(
+            onPressed: rollDice,
+            child: Text("Roll Dice"),
+          ),
+        ],
+      ),
     );
   }
 }
