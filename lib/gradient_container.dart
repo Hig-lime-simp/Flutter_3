@@ -20,8 +20,10 @@ class GradientContainer
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,// <- Добавил это 
-      height: double.infinity, // И это добавить
+      width: double
+          .infinity, // <- Добавил это
+      height: double
+          .infinity, // И это добавить
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: list,
@@ -38,7 +40,21 @@ class GradientContainer
           ),
           TextButton(
             onPressed: rollDice,
-            child: Text("Roll Dice"),
+            style: TextButton.styleFrom(
+              foregroundColor:
+                  const Color.fromARGB(255, 106, 57, 220),
+              padding:
+                  const EdgeInsets.only(
+                    top: 20,
+                  ),
+              textStyle:
+                  const TextStyle(
+                    fontSize: 30,
+                  ),
+            ),
+            child: const Text(
+              "Roll Dice",
+            ),
           ),
         ],
       ),
